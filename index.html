@@ -1178,7 +1178,7 @@ function renderOther(){computeAll();drawNav();drawPill();$("#err").innerHTML="";
     $("#status").innerHTML=`<b>Golfers</b><span class="stale">every golfer ever auctioned · ${evs.length} event${evs.length===1?"":"s"}</span>`;
     $("#view").innerHTML=filterChips()+`<input id="gq" class="gsearch" type="search" placeholder="Search golfers…" value="${esc(STATE.gq||"")}" autocomplete="off"><div id="glist">${golferList()}</div>`;return}
   if(STATE.page==="home"){$("#pick").style.display="none";$("#pick").innerHTML="";$("#status").innerHTML="";
-    if(LIVE)document.documentElement.dataset.ev=LIVE.maj;$("#view").innerHTML=homeHTML();return}
+    document.documentElement.dataset.ev=LIVE?LIVE.maj:homeTheme();$("#view").innerHTML=homeHTML();return}
   if(STATE.page==="alltime"){
     $("#status").innerHTML=`<b>All-Time</b><span class="stale">${evs.length} event${evs.length===1?"":"s"} · ${money(evs.reduce((t,x)=>t+x.pot,0))} in pots</span>`;
     const B=bidders(evs).sort((a,b)=>a.name.localeCompare(b.name));const so=STATE.asel&&B.find(b=>b.name===STATE.asel);
@@ -1365,7 +1365,7 @@ function golferList(){const q=(STATE.gq||"").trim().toLowerCase(),sort=STATE.gs|
   <div class="note">“Bid” counts a golfer’s share of a group price. The Field isn’t included. Tap a golfer for his full history.</div>`;
   return h}
 const ordN=n=>n+ord(n);
-let SCHED=null;fetch("/schedule.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{SCHED=j;if((STATE.page||"event")==="home"&&!LIVE)render()}).catch(()=>{});
+let SCHED=null;fetch("/schedule.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{SCHED=j;if((STATE.page||"event")!=="event")setPageFlag();if((STATE.page||"event")==="home"&&!LIVE)render()}).catch(()=>{});
 function nextAuc(){if(!SCHED)return"";const t=new Date();t.setHours(0,0,0,0);const a=(SCHED.auctions||[]).filter(x=>x.sport==="golf").map(x=>Object.assign({},x,{dt:new Date(x.date+"T12:00:00")})).find(x=>x.dt>=t);if(!a)return"";
   const d=Math.floor((a.dt-t)/864e5);return`<div class="nxa"><div class="cal"><b>${a.dt.toLocaleDateString(undefined,{month:"short"}).toUpperCase()}</b><strong>${a.dt.getDate()}</strong><small>${a.dt.toLocaleDateString(undefined,{weekday:"short"})}</small></div><div class="m"><small>Next auction${a.tbd?" · tentative":""}</small><b>${a.dt.getFullYear()} ${esc(a.name)}</b><span>${esc(a.detail||"")}</span></div><div class="cd"><strong>${d===0?"Tonight":d}</strong><small>${d===0?"":d===1?"day":"days"}</small></div></div>`}
 document.addEventListener("input",e=>{if(e.target.id!=="gq")return;STATE.gq=e.target.value;$("#glist").innerHTML=golferList()});
@@ -1502,7 +1502,14 @@ function drawDrawer(){computeAll();const page=STATE.page||"event";const byId={};
     <a class="dr-link" href="/nfl/"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10.5 10.5l1 1M12.5 12.5l1 1"/></svg></span>NFL Playoffs</a>`;
   $("#drawerCard").innerHTML=h}
 function setPageFlag(){const pg=STATE.page||"event";document.documentElement.dataset.pg=pg;
-  if(pg==="event")applyTheme(CUR.name);else document.documentElement.dataset.ev=(CFG.theme&&CFG.theme!=="auto")?CFG.theme:"masters"}
+  if(pg==="event")applyTheme(CUR.name);else document.documentElement.dataset.ev=homeTheme()}
+/* cover-page theme: the most recent major's colors stay up for a week after its final round,
+   then the site switches to the major whose auction is next (dates from /schedule.json) */
+function homeTheme(){if(CFG.theme&&CFG.theme!=="auto")return CFG.theme;if(typeof LIVE!=="undefined"&&LIVE&&LIVE.maj)return LIVE.maj;
+  const now=Date.now(),last=CFG.events[0],d=last&&String(last.espnDate||"");
+  if(d.length===8){const end=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8),23,59).getTime();if(now<=end+7*864e5)return evKey(last.name)}
+  if(SCHED){const t=new Date();t.setHours(0,0,0,0);const a=(SCHED.auctions||[]).filter(x=>x.sport==="golf").find(x=>new Date(x.date+"T12:00:00")>=t);if(a)return evKey(a.name)}
+  return evKey(last&&last.name)}
 function openDrawer(){drawDrawer();$("#drawer").classList.add("on");document.body.style.overflow="hidden"}
 function closeDrawer(){$("#drawer").classList.remove("on");document.body.style.overflow=""}
 function goPage(page){LANDING=false;STATE.page=page;save();closeDrawer();setPageFlag();
