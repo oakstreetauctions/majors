@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Oak Street">
-<meta name="theme-color" content="#006747">
+<meta name="theme-color" content="#17191C">
 <title>Oak Street Auctions · Golf</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=4"><link rel="shortcut icon" href="favicon.ico?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="description" content="Golf majors and FedEx Cup Playoffs Calcutta: live leaderboard, payouts, standings and records.">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://oakstreetauctions.github.io/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@600;700&family=Libre+Franklin:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@600;700&family=Libre+Franklin:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f4ec;--card:#ffffff;--fg:#1c2a21;--mut:#6d7468;--line:#e6e2d4;--row:#faf9f4;
@@ -485,6 +485,31 @@ table.at td:first-child{overflow:hidden}
 table.at .who{min-width:0}table.at .who>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 table.at .sub2{white-space:normal;line-height:1.35}
 @media(max-width:460px){table.at th,table.at td{padding-left:4px;padding-right:4px}table.at td:last-child,table.at th:last-child{padding-right:10px}table.at td{font-size:12.5px}}
+
+/* ===== road-sign look (matches the Oak Street homepage); league color on the top sign ===== */
+:root:root:root,html:root[data-ev]{--bg:#17191C!important;--card:#1F2226!important;--fg:#F1F2F3!important;--mut:#A1A7AE!important;--line:rgba(255,255,255,.09)!important;--row:#1B1E21!important;--seg:#262A2F!important;--sel:#2C3137!important;--acc:#FFC72C!important;--pos:#3FCB7E!important;--neg:#FF6B6B!important;--over:#3FCB7E!important;--under:#FF6B6B!important;--green:#FFC72C!important;--deep:#17191C!important;--th:#262A2F!important;--thfg:#fff!important;--shadow:0 8px 22px -14px rgba(0,0,0,.8)!important;color-scheme:dark}
+body{background-color:#17191C!important;color:#F1F2F3!important;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.4px)!important;background-size:7px 7px,11px 11px!important}
+header{background:#17191C!important;color:#fff!important;border-bottom:0!important;padding-bottom:22px!important;position:relative!important;overflow:visible!important}
+header:before{display:none!important}
+header:after{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:5px!important;opacity:.85!important;background:repeating-linear-gradient(90deg,#FFC72C 0 40px,transparent 40px 70px)!important}
+header h1{display:inline-flex!important;align-items:center;gap:.28em;background:var(--hdr)!important;color:var(--hdrfg,#fff)!important;font:900 30px/1 Overpass,Arial,sans-serif!important;letter-spacing:.005em!important;text-transform:none!important;font-style:normal!important;padding:10px 22px 5px!important;border-radius:9px;box-shadow:inset 0 0 0 3px var(--hdr),inset 0 0 0 5.5px var(--hdrfg,#fff),0 10px 24px -10px rgba(0,0,0,.8)}
+header h1 span{display:inline!important;color:var(--hdrfg,#fff)!important;font-style:normal!important}
+header .rule{display:none!important}
+header .evpick,header .evpick *{color:#fff!important}header .evpick{border-color:rgba(255,255,255,.25)!important;margin-top:14px!important}
+header .burger,header .osh{color:#fff!important}
+nav,#nav{background:#1B1E21!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+nav button{color:rgba(255,255,255,.6)!important;font:800 13px Overpass,Arial,sans-serif!important;letter-spacing:.12em!important}
+nav button.on{color:#fff!important;border-bottom-color:#FFC72C!important}
+.sec,.ch,.hero h2,h2,h3{font-family:Overpass,Arial,sans-serif!important;font-weight:800!important;letter-spacing:.02em}
+.sec,.hero h2{color:#fff!important}
+.card{border-radius:12px!important}
+@media(max-width:520px){header h1{font-size:22px!important;padding:8px 14px 4px!important}}
+:root:root:root,html:root[data-ev]{--serif:Overpass,"Arial Narrow",Arial,sans-serif!important}
+.lc,.lr,.empty,.note,footer,.hero p{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+.sec,.hero h2,.feat .ev,.majc .mh,.sc-head h3,.dr-head b,.dr-year,.dr-y,.lv-hero .t,.nxa .m b{font-weight:800!important;font-style:normal!important}
+.nxa .cal strong,.nxa .cd strong,.pot span:last-child{font-weight:900!important}
+.badge.final,.chip.on,.lv-tabs button.on,.nxa .cal b,.rpill,.rtabs button.on{color:#141414!important}
+header .evpick{margin-left:12px!important}@media(max-width:600px){header .evpick{margin-left:0!important}}
 </style>
 </head>
 <body>
