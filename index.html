@@ -533,6 +533,8 @@ html body,html body *:not(svg):not(svg *){font-family:Overpass,"Arial Narrow",Ar
 .dr-y,.dr-year{color:#FFC72C!important}
 @supports (text-box:trim-both cap alphabetic){.dr-head b{text-box:trim-both cap alphabetic;padding:10px 14px}}
 .dr-cell.on{background:#FFC72C!important;color:#141414!important;border-color:#FFC72C!important}
+/* same-size bidder tags */
+.tag{min-width:30px!important}
 </style>
 </head>
 <body>
@@ -1611,4 +1613,12 @@ load();
 setInterval(load,CFG.refreshSeconds*1000);
 </script>
 <script src="/share.js?v=2" defer></script>
+<script>/* same-size bidder tags: 3-letter tags get smaller text to fit the 2-letter width */
+(()=>{const SEL='.tag,.tg,.dt,.slot b';let q=0;
+ const fix=()=>{q=0;document.querySelectorAll(SEL).forEach(e=>{const t=e.textContent.trim();if(t.length!==3||!/^[A-Z0-9]+$/.test(t))return;if(e.dataset.t3===t)return;
+   if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);e.dataset.t3=t;
+   e.style.fontSize=(e.dataset.fs*0.8).toFixed(2)+'px';e.style.letterSpacing='0';e.style.textIndent='0';e.style.paddingLeft=e.style.paddingRight='2px'})};
+ const go=()=>{if(!q){q=1;requestAnimationFrame(fix)}};
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 </body></html>
